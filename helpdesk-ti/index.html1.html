@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REQUISITA | Sistema de HelpDesk de TI</title>
+    <meta name="description" content="Sistema de gestão de chamados de suporte de TI interno - REQUISITA">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ============================== DESIGN SYSTEM ============================== */
+        :root {
+            --p900: #0c2461;
+            --p800: #1e3799;
+            --p700: #1a53a8;
+            --p600: #2463eb;
+            --p500: #3b82f6;
+            --p400: #60a5fa;
+            --p100: #dbeafe;
+            --p50: #eff6ff;
+
+            --sidebar-bg: #0d1f42;
+            --sidebar-hover: rgba(255, 255, 255, 0.07);
+            --sidebar-active: rgba(59, 130, 246, 0.18);
+            --sidebar-text: rgba(255, 255, 255, 0.72);
+            --sidebar-text-active: #ffffff;
+            --sidebar-border: rgba(255, 255, 255, 0.08);
+            --sidebar-width: 256px;
+
+            --bg: #f0f3f9;
+            --bg-card: #ffffff;
+            --bg-hover: #f7f9ff;
+
+            --text: #0f172a;
+            --text2: #475569;
+            --text3: #94a3b8;
+            --border: #e2e8f0;
+            --border-f: #3b82f6;
+
+            --sh-sm: 0 1px 3px rgba(0, 0, 0, .06);
+            --sh: 0 4px 12px rgba(0, 0, 0, .07);
+            --sh-md: 0 8px 24px rgba(0, 0, 0, .09);
+            --sh-lg: 0 20px 40px rgba(0, 0, 0, .12);
+            --sh-xl: 0 30px 60px rgba(0, 0, 0, .2);
+
+            --r: 10px;
+            --r-lg: 16px;
+            --r-xl: 22px;
+            --r-f: 9999px;
+            --tr: all .2s ease;
+
+            --s-open: #f59e0b;
+            --s-em: #3b82f6;
+            --s-res: #10b981;
+            --s-fech: #6b7280;
+            --pr-baixa: #10b981;
+            --pr-med: #f59e0b;
+            --pr-alt: #ef4444;
+            --pr-crit: #7c3aed;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================== SIDEBAR ============================== */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            z-index: 200;
+            box-shadow: 4px 0 24px rgba(0, 0, 0, .25);
+        }
+
+        .logo-area {
+            padding: 22px 18px 18px;
+            border-bottom: 1px solid var(--sidebar-border);
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .logo-area img {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .logo-svg {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+        }
+
+        .logo-texts {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-name {
+            font-size: 19px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 1.5px;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 8.5px;
+            color: rgba(255, 255, 255, .42);
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .nav-wrap {
+            flex: 1;
+            padding: 14px 10px;
+            overflow-y: auto;
+        }
+
+        .nav-label {
+            font-size: 9.5px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, .28);
+            padding: 12px 12px 5px;
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 13px;
+            border-radius: var(--r);
+            margin-bottom: 2px;
+            cursor: pointer;
+            color: var(--sidebar-text);
+            font-size: 13.5px;
+            font-weight: 500;
+            transition: var(--tr);
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .nav-btn:hover {
+            background: var(--sidebar-hover);
+            color: var(--sidebar-text-active);
+        }
+
+        .nav-btn.active {
+            background: var(--sidebar-active);
+            color: var(--sidebar-text-active);
+            border: 1px solid rgba(59, 130, 246, .28);
+        }
+
+        .nav-btn i {
+            width: 17px;
+            text-align: center;
+            font-size: 14px;
+            opacity: .85;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--p600);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: var(--r-f);
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .sidebar-foot {
+            padding: 14px;
+            border-top: 1px solid var(--sidebar-border);
+        }
+
+        .s-user {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px;
+            border-radius: var(--r);
+            cursor: pointer;
+            transition: var(--tr);
+        }
+
+        .s-user:hover {
+            background: var(--sidebar-hover);
+        }
+
+        .s-av {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--r-f);
+            background: linear-gradient(135deg, var(--p600), var(--p800));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .s-name {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .s-role {
+            font-size: 10.5px;
+            color: rgba(255, 255, 255, .4);
+        }
+
+        /* ============================== MAIN ============================== */
+        .main {
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            background: rgba(240, 243, 249, .88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .tb-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .tb-sub {
+            font-size: 12px;
+            color: var(--text3);
+            margin-top: 1px;
+        }
+
+        .tb-actions {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+        }
+
+        /* ============================== BUTTONS ============================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 17px;
+            border-radius: var(--r);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--tr);
+            text-decoration: none;
+            white-space: nowrap;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--p600), var(--p800));
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, .32);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, .44);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text2);
+            border: 1px solid var(--border);
+            box-shadow: var(--sh-sm);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+            color: var(--text);
+        }
+
+        .btn-danger {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-danger:hover {
+            background: #fee2e2;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .btn-icon {
+            padding: 7px 10px;
+        }
+
+        /* ============================== PAGE ============================== */
+        .page {
+            padding: 26px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeUp .3s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: var(--r-lg);
+            padding: 18px 20px;
+            box-shadow: var(--sh);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: var(--tr);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            border-radius: var(--r-lg) var(--r-lg) 0 0;
+        }
+
+        .stat-card.s1::after {
+            background: var(--s-open);
+        }
+
+        .stat-card.s2::after {
+            background: var(--s-em);
+        }
+
+        .stat-card.s3::after {
+            background: var(--s-res);
+        }
+
+        .stat-card.s4::after {
+            background: var(--s-fech);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sh-md);
+        }
+
+        .stat-ico {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--r);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .stat-card.s1 .stat-ico {
+            background: #fef3c7;
+            color: var(--s-open);
+        }
+
+        .stat-card.s2 .stat-ico {
+            background: #dbeafe;
+            color: var(--s-em);
+        }
+
+        .stat-card.s3 .stat-ico {
+            background: #d1fae5;
+            color: var(--s-res);
+        }
+
+        .stat-card.s4 .stat-ico {
+            background: #f3f4f6;
+            color: var(--s-fech);
+        }
+
+        .stat-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: .6px;
+        }
+
+        .stat-val {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--text);
+            line-height: 1.15;
+            margin-top: 3px;
+        }
+
+        .stat-hint {
+            font-size: 10.5px;
+            color: var(--text3);
+            margin-top: 2px;
+        }
+
+        /* Filters bar */
+        .fbar {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 14px 18px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+            box-shadow: var(--sh-sm);
+            flex-wrap: wrap;
+        }
+
+        .search-wrap {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--bg);
+            border: 1.5px solid var(--border);
+            border-radius: var(--r);
+            padding: 8px 13px;
+            flex: 1;
+            min-width: 180px;
+            transition: var(--tr);
+        }
+
+        .search-wrap:focus-within {
+            border-color: var(--border-f);
+            background: #fff;
+        }
+
+        .search-wrap i {
+            color: var(--text3);
+            font-size: 13px;
+        }
+
+        .search-wrap input {
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 13px;
+            color: var(--text);
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-wrap input::placeholder {
+            color: var(--text3);
+        }
+
+        .f-sel {
+            padding: 8px 13px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--r);
+            font-size: 13px;
+            color: var(--text2);
+            background: var(--bg);
+            outline: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: var(--tr);
+        }
+
+        .f-sel:focus {
+            border-color: var(--border-f);
+            background: #fff;
+        }
+
+        .f-lbl {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text3);
+            white-space: nowrap;
+        }
+
+        /* Table card */
+        .tcard {
+            background: var(--bg-card);
+            border-radius: var(--r-lg);
+            box-shadow: var(--sh);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .tcard-head {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .tcard-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .tcard-sub {
+            font-size: 11.5px;
+            color: var(--text3);
+            margin-top: 1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            padding: 9px 15px;
+            text-align: left;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            background: #fafbfc;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: var(--tr);
+            border-bottom: 1px solid #f7f9fc;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: var(--bg-hover);
+            cursor: pointer;
+        }
+
+        tbody td {
+            padding: 11px 15px;
+            font-size: 13px;
+            color: var(--text2);
+            vertical-align: middle;
+        }
+
+        .tid {
+            font-size: 11px;
+            color: var(--text3);
+            font-weight: 700;
+            font-family: monospace;
+        }
+
+        .t-title {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 260px;
+        }
+
+        .t-cat {
+            font-size: 11px;
+            color: var(--text3);
+            margin-top: 1px;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: var(--r-f);
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .bdot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .b-open {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .b-em {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .b-res {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .b-fech {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .b-bx {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .b-md {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .b-alt {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .b-crit {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .tch-cell {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .tch-av {
+            width: 27px;
+            height: 27px;
+            border-radius: var(--r-f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .no-tch {
+            color: var(--text3);
+            font-style: italic;
+            font-size: 12px;
+        }
+
+        .date-c {
+            font-size: 11.5px;
+            color: var(--text3);
+        }
+
+        .act-btns {
+            display: flex;
+            gap: 5px;
+        }
+
+        /* Empty */
+        .empty {
+            padding: 56px 20px;
+            text-align: center;
+        }
+
+        .empty i {
+            font-size: 38px;
+            color: var(--text3);
+            opacity: .3;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .empty h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text2);
+        }
+
+        .empty p {
+            font-size: 12.5px;
+            color: var(--text3);
+            margin-top: 4px;
+        }
+
+        .empty a {
+            color: var(--p600);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .empty a:hover {
+            text-decoration: underline;
+        }
+
+        /* Techs grid */
+        .techs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+            gap: 14px;
+        }
+
+        .tech-card {
+            background: var(--bg-card);
+            border-radius: var(--r-lg);
+            padding: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--sh);
+            transition: var(--tr);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sh-md);
+        }
+
+        .tc-head {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 15px;
+        }
+
+        .tc-av {
+            width: 50px;
+            height: 50px;
+            border-radius: var(--r-f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: 800;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .tc-name {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .tc-email {
+            font-size: 11.5px;
+            color: var(--text3);
+            margin-top: 1px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 140px;
+        }
+
+        .tc-stats {
+            display: flex;
+            gap: 11px;
+            flex-wrap: wrap;
+        }
+
+        .tc-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .tc-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+        }
+
+        .tc-val {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text2);
+        }
+
+        .tc-lbl {
+            font-size: 11px;
+            color: var(--text3);
+        }
+
+        /* KB */
+        .kb-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 14px;
+        }
+
+        .kb-art {
+            background: var(--bg-card);
+            border-radius: var(--r-lg);
+            padding: 18px 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--sh);
+            cursor: pointer;
+            transition: var(--tr);
+            border-left: 4px solid var(--s-res);
+        }
+
+        .kb-art:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--sh-md);
+        }
+
+        .kb-art-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .kb-art-meta {
+            font-size: 11px;
+            color: var(--text3);
+            margin-bottom: 10px;
+        }
+
+        .kb-art-body {
+            font-size: 13px;
+            color: var(--text2);
+            line-height: 1.65;
+            background: var(--bg);
+            padding: 10px 13px;
+            border-radius: var(--r);
+            border: 1px solid var(--border);
+        }
+
+        /* ============================== MODAL ============================== */
+        .moverlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 20, 40, .6);
+            backdrop-filter: blur(5px);
+            z-index: 9000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .22s ease;
+        }
+
+        .moverlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: var(--r-xl);
+            box-shadow: var(--sh-xl);
+            width: 100%;
+            max-width: 560px;
+            max-height: 92vh;
+            overflow-y: auto;
+            transform: translateY(18px) scale(.97);
+            transition: transform .22s ease;
+        }
+
+        .moverlay.open .modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-lg {
+            max-width: 720px;
+        }
+
+        .m-head {
+            padding: 18px 22px 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: #fff;
+            border-radius: var(--r-xl) var(--r-xl) 0 0;
+            z-index: 1;
+        }
+
+        .m-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .m-sub {
+            font-size: 11.5px;
+            color: var(--text3);
+            margin-top: 2px;
+        }
+
+        .m-close {
+            width: 30px;
+            height: 30px;
+            border-radius: var(--r);
+            border: none;
+            background: var(--bg);
+            color: var(--text3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--tr);
+            font-size: 13px;
+        }
+
+        .m-close:hover {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .m-body {
+            padding: 18px 22px;
+        }
+
+        .m-foot {
+            padding: 14px 22px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 9px;
+            justify-content: flex-end;
+            background: #fafbfc;
+            border-radius: 0 0 var(--r-xl) var(--r-xl);
+        }
+
+        /* Form */
+        .fg {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .fg2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .fgrid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .fg.full {
+            grid-column: 1/-1;
+        }
+
+        .flbl {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: .5px;
+        }
+
+        .fc {
+            padding: 9px 13px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--r);
+            font-size: 13px;
+            color: var(--text);
+            background: var(--bg);
+            outline: none;
+            transition: var(--tr);
+            font-family: 'Inter', sans-serif;
+            width: 100%;
+        }
+
+        .fc:focus {
+            border-color: var(--border-f);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, .1);
+        }
+
+        textarea.fc {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        /* Detail layout */
+        .d-grid {
+            display: grid;
+            grid-template-columns: 1fr 275px;
+            gap: 18px;
+        }
+
+        .d-section {
+            margin-bottom: 18px;
+        }
+
+        .d-stitle {
+            font-size: 10.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .9px;
+            color: var(--text3);
+            margin-bottom: 9px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .d-desc {
+            font-size: 13.5px;
+            color: var(--text2);
+            background: var(--bg);
+            border-radius: var(--r);
+            padding: 11px 14px;
+            line-height: 1.65;
+            border: 1px solid var(--border);
+        }
+
+        .d-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .d-f label {
+            font-size: 10.5px;
+            color: var(--text3);
+            font-weight: 500;
+        }
+
+        .d-f p {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text);
+            margin-top: 2px;
+        }
+
+        .d-meta {
+            background: var(--bg);
+            border-radius: var(--r-lg);
+            padding: 14px;
+            border: 1px solid var(--border);
+        }
+
+        .d-ctrl {
+            margin-bottom: 12px;
+        }
+
+        /* Timeline */
+        .tline {
+            list-style: none;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .tline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .tl-item {
+            position: relative;
+            padding-left: 14px;
+            padding-bottom: 12px;
+        }
+
+        .tl-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .tl-dot {
+            position: absolute;
+            left: -13px;
+            top: 4px;
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 1px var(--border);
+        }
+
+        .tl-txt {
+            font-size: 12px;
+            color: var(--text2);
+            line-height: 1.4;
+        }
+
+        .tl-dt {
+            font-size: 10px;
+            color: var(--text3);
+            margin-top: 1px;
+        }
+
+        /* Toast */
+        .toast-wrap {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .toast {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            background: #0f172a;
+            color: #fff;
+            padding: 11px 17px;
+            border-radius: var(--r-lg);
+            font-size: 12.5px;
+            font-weight: 500;
+            box-shadow: var(--sh-lg);
+            transform: translateX(110%);
+            transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
+            max-width: 320px;
+            min-width: 220px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast i {
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .toast.success i {
+            color: #34d399;
+        }
+
+        .toast.error i {
+            color: #f87171;
+        }
+
+        .toast.info i {
+            color: #60a5fa;
+        }
+
+        /* Section header util */
+        .sec-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .sec-info {
+            font-size: 12.5px;
+            color: var(--text3);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #cbd5e1;
+        }
+
+        /* Responsive */
+        @media(max-width:1080px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .d-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .fg2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:720px) {
+            :root {
+                --sidebar-width: 0px;
+            }
+
+            .sidebar {
+                transform: translateX(-260px);
+            }
+
+            .main {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================================================================ SIDEBAR -->
+    <aside class="sidebar">
+        <div class="logo-area">
+            <img src="logo.png" alt="REQUISITA" id="logoImg"
+                onerror="this.style.display='none';document.getElementById('logoSVG').style.display='block'">
+            <svg id="logoSVG" class="logo-svg" style="display:none" viewBox="0 0 46 46" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <rect width="46" height="46" rx="10" fill="#1e3799" />
+                <rect x="7" y="28" width="5" height="11" fill="white" opacity=".9" />
+                <rect x="7" y="22" width="5" height="5" fill="white" opacity=".6" />
+                <rect x="34" y="24" width="5" height="15" fill="white" opacity=".9" />
+                <rect x="34" y="18" width="5" height="5" fill="white" opacity=".6" />
+                <circle cx="23" cy="25" r="8" stroke="#60a5fa" stroke-width="2" />
+                <path d="M19.5 25l2 2 3.5-4" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M30 12 L38 6" stroke="white" stroke-width="2" stroke-linecap="round" />
+                <path d="M35 6 h3 v3" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="logo-texts">
+                <span class="logo-name">REQUISITA</span>
+                <span class="logo-sub">Suporte de TI Interno</span>
+            </div>
+        </div>
+
+        <nav class="nav-wrap">
+            <div class="nav-label">Principal</div>
+            <button class="nav-btn active" id="nav-dashboard" onclick="go('dashboard',this)">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </button>
+            <button class="nav-btn" id="nav-chamados" onclick="go('chamados',this)">
+                <i class="fa-solid fa-ticket"></i> Chamados
+                <span class="nav-badge" id="badge-open">0</span>
+            </button>
+            <div class="nav-label" style="margin-top:6px">Gerenciamento</div>
+            <button class="nav-btn" id="nav-tecnicos" onclick="go('tecnicos',this)">
+                <i class="fa-solid fa-users-gear"></i> Técnicos
+            </button>
+            <button class="nav-btn" id="nav-conhecimento" onclick="go('conhecimento',this)">
+                <i class="fa-solid fa-book-open"></i> Base de Conhecimento
+            </button>
+        </nav>
+
+        <div class="sidebar-foot">
+            <div class="s-user">
+                <div class="s-av">GT</div>
+                <div>
+                    <div class="s-name">Gestor de TI</div>
+                    <div class="s-role">Administrador do sistema</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ================================================================ MAIN -->
+    <div class="main">
+        <header class="topbar">
+            <div>
+                <div class="tb-title" id="pgTitle">Dashboard</div>
+                <div class="tb-sub" id="pgSub">Visão geral dos chamados de TI</div>
+            </div>
+            <div class="tb-actions">
+                <button class="btn btn-primary" onclick="openM('mCreate')">
+                    <i class="fa-solid fa-plus"></i> Novo Chamado
+                </button>
+            </div>
+        </header>
+
+        <div class="page">
+
+            <!-- ============ DASHBOARD ============ -->
+            <div class="section active" id="sec-dashboard">
+                <div class="stats-row">
+                    <div class="stat-card s1" onclick="goFilter('ABERTO')">
+                        <div class="stat-ico"><i class="fa-solid fa-folder-open"></i></div>
+                        <div>
+                            <div class="stat-lbl">Abertos</div>
+                            <div class="stat-val" id="sv-open">0</div>
+                            <div class="stat-hint">Aguardando atendimento</div>
+                        </div>
+                    </div>
+                    <div class="stat-card s2" onclick="goFilter('EM_ATENDIMENTO')">
+                        <div class="stat-ico"><i class="fa-solid fa-arrows-spin"></i></div>
+                        <div>
+                            <div class="stat-lbl">Em Atendimento</div>
+                            <div class="stat-val" id="sv-em">0</div>
+                            <div class="stat-hint">Em andamento</div>
+                        </div>
+                    </div>
+                    <div class="stat-card s3" onclick="goFilter('RESOLVIDO')">
+                        <div class="stat-ico"><i class="fa-solid fa-circle-check"></i></div>
+                        <div>
+                            <div class="stat-lbl">Resolvidos</div>
+                            <div class="stat-val" id="sv-res">0</div>
+                            <div class="stat-hint">Concluídos com sucesso</div>
+                        </div>
+                    </div>
+                    <div class="stat-card s4" onclick="goFilter('FECHADO')">
+                        <div class="stat-ico"><i class="fa-solid fa-lock"></i></div>
+                        <div>
+                            <div class="stat-lbl">Fechados</div>
+                            <div class="stat-val" id="sv-fech">0</div>
+                            <div class="stat-hint">Encerrados</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tcard">
+                    <div class="tcard-head">
+                        <div>
+                            <div class="tcard-title">Chamados Recentes</div>
+                            <div class="tcard-sub" id="dash-count">—</div>
+                        </div>
+                        <button class="btn btn-secondary btn-sm"
+                            onclick="go('chamados',document.getElementById('nav-chamados'))">Ver todos <i
+                                class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Chamado</th>
+                                <th>Prioridade</th>
+                                <th>Status</th>
+                                <th>Técnico</th>
+                                <th>Aberto em</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="dash-tbody"></tbody>
+                    </table>
+                    <div id="dash-empty" class="empty" style="display:none"><i class="fa-solid fa-ticket"></i>
+                        <h3>Nenhum chamado ainda</h3>
+                        <p>Clique em <strong>+ Novo Chamado</strong> para começar.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ CHAMADOS ============ -->
+            <div class="section" id="sec-chamados">
+                <div class="fbar">
+                    <div class="search-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="qSearch" placeholder="Buscar título, categoria, solicitante..."
+                            oninput="renderTickets()">
+                    </div>
+                    <span class="f-lbl">Status:</span>
+                    <select class="f-sel" id="qStatus" onchange="renderTickets()">
+                        <option value="">Todos</option>
+                        <option value="ABERTO">Aberto</option>
+                        <option value="EM_ATENDIMENTO">Em Atendimento</option>
+                        <option value="RESOLVIDO">Resolvido</option>
+                        <option value="FECHADO">Fechado</option>
+                    </select>
+                    <span class="f-lbl">Prioridade:</span>
+                    <select class="f-sel" id="qPrio" onchange="renderTickets()">
+                        <option value="">Todas</option>
+                        <option value="BAIXA">Baixa</option>
+                        <option value="MEDIA">Média</option>
+                        <option value="ALTA">Alta</option>
+                        <option value="CRITICA">Crítica</option>
+                    </select>
+                    <span class="f-lbl">Técnico:</span>
+                    <select class="f-sel" id="qTech" onchange="renderTickets()">
+                        <option value="">Todos</option>
+                        <option value="_sem">Sem técnico</option>
+                    </select>
+                </div>
+
+                <div class="tcard">
+                    <div class="tcard-head">
+                        <div>
+                            <div class="tcard-title">Todos os Chamados</div>
+                            <div class="tcard-sub" id="ch-count">—</div>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="openM('mCreate')"><i
+                                class="fa-solid fa-plus"></i>
+                            Novo</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Chamado</th>
+                                <th>Prioridade</th>
+                                <th>Status</th>
+                                <th>Técnico</th>
+                                <th>Aberto em</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="ch-tbody"></tbody>
+                    </table>
+                    <div id="ch-empty" class="empty" style="display:none">
+                        <i class="fa-solid fa-ticket"></i>
+                        <h3>Nenhum chamado encontrado</h3>
+                        <p>Ajuste os filtros ou <a href="#" onclick="openM('mCreate');return false">crie um novo
+                                chamado</a>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ TÉCNICOS ============ -->
+            <div class="section" id="sec-tecnicos">
+                <div class="sec-hd">
+                    <span class="sec-info" id="tech-info"></span>
+                    <button class="btn btn-primary btn-sm" onclick="openM('mTech')"><i
+                            class="fa-solid fa-user-plus"></i>
+                        Adicionar Técnico</button>
+                </div>
+                <div class="techs-grid" id="techs-grid"></div>
+                <div id="tech-empty" class="empty" style="display:none">
+                    <i class="fa-solid fa-users-gear"></i>
+                    <h3>Nenhum técnico cadastrado</h3>
+                    <p>Adicione técnicos para poder atribuir chamados a eles.</p>
+                </div>
+            </div>
+
+            <!-- ============ BASE DE CONHECIMENTO ============ -->
+            <div class="section" id="sec-conhecimento">
+                <div class="sec-hd">
+                    <span class="sec-info" id="kb-info"></span>
+                </div>
+                <div class="kb-grid" id="kb-grid"></div>
+                <div id="kb-empty" class="empty" style="display:none">
+                    <i class="fa-solid fa-book-open"></i>
+                    <h3>Base de conhecimento vazia</h3>
+                    <p>Chamados resolvidos com solução registrada aparecerão aqui como artigos de consulta.</p>
+                </div>
+            </div>
+
+        </div><!-- /page -->
+    </div><!-- /main -->
+
+    <!-- ============================================================ MODAL: CRIAR CHAMADO -->
+    <div class="moverlay" id="mCreate">
+        <div class="modal">
+            <div class="m-head">
+                <div>
+                    <div class="m-title">Novo Chamado</div>
+                    <div class="m-sub">Preencha os dados da solicitação</div>
+                </div>
+                <button class="m-close" onclick="closeM('mCreate')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="m-body">
+                <div class="fg2">
+                    <div class="fg full">
+                        <label class="flbl">Título do Chamado *</label>
+                        <input type="text" id="c_tit" class="fc" placeholder="Descreva o problema resumidamente...">
+                    </div>
+                    <div class="fg full">
+                        <label class="flbl">Descrição Detalhada</label>
+                        <textarea id="c_desc" class="fc"
+                            placeholder="Explique o problema com mais detalhes..."></textarea>
+                    </div>
+                    <div class="fg">
+                        <label class="flbl">Categoria *</label>
+                        <select id="c_cat" class="fc">
+                            <option value="">Selecione...</option>
+                            <option>Hardware</option>
+                            <option>Software</option>
+                            <option>Rede / Internet</option>
+                            <option>Acesso / Permissões</option>
+                            <option>Impressora</option>
+                            <option>E-mail</option>
+                            <option>Outros</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label class="flbl">Prioridade *</label>
+                        <select id="c_prio" class="fc">
+                            <option value="">Selecione...</option>
+                            <option value="BAIXA">Baixa</option>
+                            <option value="MEDIA">Média</option>
+                            <option value="ALTA">Alta</option>
+                            <option value="CRITICA">Crítica</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label class="flbl">Solicitante *</label>
+                        <input type="text" id="c_sol" class="fc" placeholder="Nome do colaborador...">
+                    </div>
+                    <div class="fg">
+                        <label class="flbl">Atribuir Técnico</label>
+                        <select id="c_tech" class="fc">
+                            <option value="">Sem atribuição</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="m-foot">
+                <button class="btn btn-secondary" onclick="closeM('mCreate')">Cancelar</button>
+                <button class="btn btn-primary" onclick="createTicket()"><i class="fa-solid fa-check"></i> Abrir
+                    Chamado</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ MODAL: DETALHE/EDITAR -->
+    <div class="moverlay" id="mDetail">
+        <div class="modal modal-lg">
+            <div class="m-head">
+                <div>
+                    <div class="m-title" id="d-title">Chamado</div>
+                    <div class="m-sub" id="d-sub">—</div>
+                </div>
+                <button class="m-close" onclick="closeM('mDetail')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="m-body">
+                <div class="d-grid">
+                    <!-- Left -->
+                    <div>
+                        <div class="d-section">
+                            <div class="d-stitle">Descrição</div>
+                            <div class="d-desc" id="d-desc">—</div>
+                        </div>
+                        <div class="d-section">
+                            <div class="d-stitle">Informações</div>
+                            <div class="d-info">
+                                <div class="d-f"><label>Categoria</label>
+                                    <p id="d-cat">—</p>
+                                </div>
+                                <div class="d-f"><label>Solicitante</label>
+                                    <p id="d-solx">—</p>
+                                </div>
+                                <div class="d-f"><label>Aberto em</label>
+                                    <p id="d-data">—</p>
+                                </div>
+                                <div class="d-f"><label>Última atualização</label>
+                                    <p id="d-upd">—</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-section">
+                            <div class="d-stitle">Solução / Observações</div>
+                            <textarea id="d-solucao" class="fc"
+                                placeholder="Registre aqui a solução aplicada..."></textarea>
+                        </div>
+                        <div class="d-section">
+                            <div class="d-stitle">Histórico</div>
+                            <ul class="tline" id="d-timeline"></ul>
+                        </div>
+                    </div>
+                    <!-- Right -->
+                    <div>
+                        <div class="d-meta">
+                            <div class="d-stitle">Gerenciar Chamado</div>
+                            <div class="d-ctrl">
+                                <div class="flbl" style="margin-bottom:6px">Status</div>
+                                <select id="d-status" class="fc">
+                                    <option value="ABERTO">🟡 Aberto</option>
+                                    <option value="EM_ATENDIMENTO">🔵 Em Atendimento</option>
+                                    <option value="RESOLVIDO">🟢 Resolvido</option>
+                                    <option value="FECHADO">⚫ Fechado</option>
+                                </select>
+                            </div>
+                            <div class="d-ctrl">
+                                <div class="flbl" style="margin-bottom:6px">Prioridade</div>
+                                <select id="d-prio" class="fc">
+                                    <option value="BAIXA">⬇ Baixa</option>
+                                    <option value="MEDIA">➡ Média</option>
+                                    <option value="ALTA">⬆ Alta</option>
+                                    <option value="CRITICA">🔴 Crítica</option>
+                                </select>
+                            </div>
+                            <div class="d-ctrl">
+                                <div class="flbl" style="margin-bottom:6px">Técnico Responsável</div>
+                                <select id="d-tech" class="fc">
+                                    <option value="">Sem atribuição</option>
+                                </select>
+                            </div>
+                            <div style="margin-top:8px">
+                                <div class="flbl" style="margin-bottom:6px">Prioridade Atual</div>
+                                <div id="d-prio-badge"></div>
+                            </div>
+                        </div>
+                        <div style="margin-top:10px">
+                            <button class="btn btn-danger btn-sm" style="width:100%;justify-content:center"
+                                onclick="deleteTicket()">
+                                <i class="fa-solid fa-trash"></i> Excluir Chamado
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="m-foot">
+                <button class="btn btn-secondary" onclick="closeM('mDetail')">Fechar</button>
+                <button class="btn btn-primary" onclick="saveDetail()"><i class="fa-solid fa-floppy-disk"></i> Salvar
+                    Alterações</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ MODAL: CRIAR TÉCNICO -->
+    <div class="moverlay" id="mTech">
+        <div class="modal" style="max-width:420px">
+            <div class="m-head">
+                <div>
+                    <div class="m-title">Adicionar Técnico</div>
+                    <div class="m-sub">Cadastre um novo membro da equipe</div>
+                </div>
+                <button class="m-close" onclick="closeM('mTech')"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="m-body">
+                <div class="fgrid">
+                    <div class="fg"><label class="flbl">Nome Completo *</label><input type="text" id="t_nome" class="fc"
+                            placeholder="Nome do técnico..."></div>
+                    <div class="fg"><label class="flbl">E-mail</label><input type="email" id="t_email" class="fc"
+                            placeholder="email@empresa.com"></div>
+                    <div class="fg">
+                        <label class="flbl">Especialidade</label>
+                        <select id="t_esp" class="fc">
+                            <option>Generalista</option>
+                            <option>Hardware</option>
+                            <option>Software</option>
+                            <option>Redes</option>
+                            <option>Segurança</option>
+                            <option>Impressoras</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="m-foot">
+                <button class="btn btn-secondary" onclick="closeM('mTech')">Cancelar</button>
+                <button class="btn btn-primary" onclick="createTech()"><i class="fa-solid fa-check"></i>
+                    Cadastrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toasts -->
+    <div class="toast-wrap" id="toasts"></div>
+
+    <!-- ================================================================ JAVASCRIPT -->
+    <script>
+        // ─── DATA LAYER ────────────────────────────────────────────────
+        const LS_T = 'rq_tickets', LS_TC = 'rq_techs';
+
+        function load() {
+            return {
+                tickets: JSON.parse(localStorage.getItem(LS_T) || '[]'),
+                techs: JSON.parse(localStorage.getItem(LS_TC) || '[]')
+            };
+        }
+        function save(d) {
+            localStorage.setItem(LS_T, JSON.stringify(d.tickets));
+            localStorage.setItem(LS_TC, JSON.stringify(d.techs));
+        }
+        function uid() { return Date.now().toString(36).toUpperCase() + Math.random().toString(36).substr(2, 4).toUpperCase(); }
+
+        function fmt(iso) {
+            if (!iso) return '—';
+            const d = new Date(iso);
+            return d.toLocaleDateString('pt-BR') + ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        }
+        function esc(s) {
+            return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        // ─── SAMPLE DATA ───────────────────────────────────────────────
+        function seedData() {
+            const d = load();
+            if (d.tickets.length || d.techs.length) return;
+            const now = Date.now();
+            d.techs = [
+                { id: 'T1', nome: 'Carlos Silva', email: 'carlos@empresa.com', esp: 'Redes', cor: '#2563eb', at: new Date(now).toISOString() },
+                { id: 'T2', nome: 'Ana Rodrigues', email: 'ana@empresa.com', esp: 'Software', cor: '#7c3aed', at: new Date(now).toISOString() },
+                { id: 'T3', nome: 'Lucas Mendes', email: 'lucas@empresa.com', esp: 'Hardware', cor: '#059669', at: new Date(now).toISOString() },
+            ];
+            function mk(titulo, desc, cat, prio, status, sol, techId, daysAgo, solucao = '') {
+                const cr = new Date(now - daysAgo * 86400000).toISOString();
+                const hist = [{ a: 'Chamado aberto por ' + sol, d: cr }];
+                if (techId) { const t = d.techs.find(x => x.id === techId); if (t) hist.push({ a: 'Atribuído a ' + t.nome, d: cr }); }
+                if (status === 'EM_ATENDIMENTO' || status === 'RESOLVIDO') hist.push({ a: 'Status alterado para ' + ST_LBL[status], d: new Date(now - daysAgo * 43200000).toISOString() });
+                if (status === 'RESOLVIDO') hist.push({ a: 'Chamado resolvido', d: new Date(now - daysAgo * 21600000).toISOString() });
+                return { id: uid(), titulo, desc, cat, prio, status, sol, techId, solucao, cr, up: new Date(now).toISOString(), hist };
+            }
+            d.tickets = [
+                mk('Computador não liga', 'O computador do depto financeiro não está iniciando corretamente.', 'Hardware', 'ALTA', 'ABERTO', 'João Ferreira', '', 2),
+                mk('VPN sem conexão', 'Colaboradores do setor comercial não conseguem conectar à VPN corporativa.', 'Rede / Internet', 'CRITICA', 'EM_ATENDIMENTO', 'Maria Santos', 'T1', 1),
+                mk('Office sem ativação', 'Suite Office com erro de licença em 3 máquinas do RH.', 'Software', 'MEDIA', 'RESOLVIDO', 'Pedro Costa', 'T2', 4, 'Reativação via portal de licenças corporativas. Chave renovada para todos os dispositivos do setor.'),
+                mk('Impressora offline', 'HP da recepção aparece no servidor mas não imprime fisicamente.', 'Impressora', 'BAIXA', 'ABERTO', 'Camila Oliveira', 'T3', 0.3),
+                mk('Acesso bloqueado ao sistema', 'Usuário sem acesso ao ERP após troca de senha.', 'Acesso / Permissões', 'ALTA', 'EM_ATENDIMENTO', 'Rafael Lima', 'T2', 0.5),
+                mk('Tela com listras', 'Monitor do depto jurídico com linhas horizontais aparecendo.', 'Hardware', 'MEDIA', 'FECHADO', 'Ana Paula', 'T3', 7, 'Monitor substituído por unidade de estoque. Antigo encaminhado para manutenção.'),
+            ];
+            save(d);
+        }
+
+        // ─── STATUS / PRIORITY MAPS ────────────────────────────────────
+        const ST_LBL = { ABERTO: 'Aberto', EM_ATENDIMENTO: 'Em Atendimento', RESOLVIDO: 'Resolvido', FECHADO: 'Fechado' };
+        const ST_CLS = { ABERTO: 'b-open', EM_ATENDIMENTO: 'b-em', RESOLVIDO: 'b-res', FECHADO: 'b-fech' };
+        const ST_DOT = { ABERTO: '#f59e0b', EM_ATENDIMENTO: '#3b82f6', RESOLVIDO: '#10b981', FECHADO: '#6b7280' };
+        const PR_LBL = { BAIXA: 'Baixa', MEDIA: 'Média', ALTA: 'Alta', CRITICA: 'Crítica' };
+        const PR_CLS = { BAIXA: 'b-bx', MEDIA: 'b-md', ALTA: 'b-alt', CRITICA: 'b-crit' };
+        const TC_COLS = ['#2563eb', '#7c3aed', '#059669', '#dc2626', '#d97706', '#0891b2', '#9333ea', '#16a34a', '#be185d'];
+
+        // ─── NAVIGATION ────────────────────────────────────────────────
+        let curSection = 'dashboard';
+        const PG_INFO = {
+            dashboard: ['Dashboard', 'Visão geral dos chamados de TI'],
+            chamados: ['Chamados', 'Gerencie todas as solicitações de suporte'],
+            tecnicos: ['Equipe de Técnicos', 'Gerencie os membros da equipe de TI'],
+            conhecimento: ['Base de Conhecimento', 'Soluções registradas e artigos de suporte'],
+        };
+
+        function go(sec, btn) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById('sec-' + sec).classList.add('active');
+            curSection = sec;
+            document.getElementById('pgTitle').textContent = PG_INFO[sec][0];
+            document.getElementById('pgSub').textContent = PG_INFO[sec][1];
+            if (sec === 'dashboard') renderDash();
+            if (sec === 'chamados') renderTickets();
+            if (sec === 'tecnicos') renderTechs();
+            if (sec === 'conhecimento') renderKB();
+        }
+
+        function goFilter(status) {
+            document.getElementById('qStatus').value = status;
+            go('chamados', document.getElementById('nav-chamados'));
+        }
+
+        // ─── MODALS ────────────────────────────────────────────────────
+        let curId = null;
+
+        function openM(id) {
+            if (id === 'mCreate' || id === 'mDetail') fillTechSelects();
+            document.getElementById(id).classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeM(id) {
+            document.getElementById(id).classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.querySelectorAll('.moverlay').forEach(o => {
+            o.addEventListener('click', e => { if (e.target === o) closeM(o.id); });
+        });
+
+        function fillTechSelects() {
+            const d = load();
+            ['c_tech', 'd-tech', 'qTech'].forEach(id => {
+                const sel = document.getElementById(id); if (!sel) return;
+                const val = sel.value;
+                const first = id === 'qTech'
+                    ? '<option value="">Todos</option><option value="_sem">Sem técnico</option>'
+                    : '<option value="">Sem atribuição</option>';
+                sel.innerHTML = first;
+                d.techs.forEach(t => {
+                    const o = document.createElement('option');
+                    o.value = t.id; o.textContent = t.nome;
+                    sel.appendChild(o);
+                });
+                sel.value = val;
+            });
+        }
+
+        // ─── TICKET ROW ────────────────────────────────────────────────
+        function ticketRow(t, d) {
+            const tech = d.techs.find(tc => tc.id === t.techId);
+            const ini = tech ? tech.nome.split(' ').map(w => w[0]).join('').substr(0, 2).toUpperCase() : '';
+            return `
+    <tr onclick="openDetail('${t.id}')">
+      <td><span class="tid">#${t.id.slice(-5)}</span></td>
+      <td><div class="t-title">${esc(t.titulo)}</div><div class="t-cat">${esc(t.cat)}</div></td>
+      <td><span class="badge ${PR_CLS[t.prio]}">${PR_LBL[t.prio]}</span></td>
+      <td><span class="badge ${ST_CLS[t.status]}"><span class="bdot" style="background:${ST_DOT[t.status]}"></span>${ST_LBL[t.status]}</span></td>
+      <td>${tech
+                    ? `<div class="tch-cell"><div class="tch-av" style="background:${tech.cor}">${ini}</div>${esc(tech.nome)}</div>`
+                    : `<span class="no-tch">Não atribuído</span>`}</td>
+      <td class="date-c">${fmt(t.cr)}</td>
+      <td onclick="event.stopPropagation()">
+        <div class="act-btns">
+          <button class="btn btn-secondary btn-sm btn-icon" title="Abrir" onclick="openDetail('${t.id}')"><i class="fa-solid fa-pen-to-square"></i></button>
+        </div>
+      </td>
+    </tr>`;
+        }
+
+        // ─── DASHBOARD ────────────────────────────────────────────────
+        function renderDash() {
+            const d = load();
+            const c = { ABERTO: 0, EM_ATENDIMENTO: 0, RESOLVIDO: 0, FECHADO: 0 };
+            d.tickets.forEach(t => { if (c[t.status] !== undefined) c[t.status]++; });
+            document.getElementById('sv-open').textContent = c.ABERTO;
+            document.getElementById('sv-em').textContent = c.EM_ATENDIMENTO;
+            document.getElementById('sv-res').textContent = c.RESOLVIDO;
+            document.getElementById('sv-fech').textContent = c.FECHADO;
+            const badge = document.getElementById('badge-open');
+            if (badge) badge.textContent = c.ABERTO + c.EM_ATENDIMENTO;
+
+            const recent = [...d.tickets].sort((a, b) => new Date(b.cr) - new Date(a.cr)).slice(0, 6);
+            const tbody = document.getElementById('dash-tbody');
+            const empty = document.getElementById('dash-empty');
+            if (!recent.length) { tbody.innerHTML = ''; empty.style.display = 'block'; document.getElementById('dash-count').textContent = 'Nenhum chamado'; return; }
+            empty.style.display = 'none';
+            document.getElementById('dash-count').textContent = `Últimos ${recent.length} chamados`;
+            tbody.innerHTML = recent.map(t => ticketRow(t, d)).join('');
+        }
+
+        // ─── CHAMADOS ────────────────────────────────────────────────
+        function filterTickets() {
+            const d = load();
+            const q = (document.getElementById('qSearch')?.value || '').toLowerCase();
+            const st = document.getElementById('qStatus')?.value || '';
+            const pr = document.getElementById('qPrio')?.value || '';
+            const tc = document.getElementById('qTech')?.value || '';
+            return d.tickets.filter(t => {
+                const ms = !q || t.titulo.toLowerCase().includes(q) || (t.cat || '').toLowerCase().includes(q) || (t.sol || '').toLowerCase().includes(q);
+                const mst = !st || t.status === st;
+                const mp = !pr || t.prio === pr;
+                const mt = !tc || (tc === '_sem' ? !t.techId : t.techId === tc);
+                return ms && mst && mp && mt;
+            });
+        }
+
+        function renderTickets() {
+            const d = load();
+            const list = filterTickets();
+            const tbody = document.getElementById('ch-tbody');
+            const empty = document.getElementById('ch-empty');
+            document.getElementById('ch-count').textContent = `${list.length} chamado${list.length !== 1 ? 's' : ''} encontrado${list.length !== 1 ? 's' : ''}`;
+            if (!list.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+            empty.style.display = 'none';
+            tbody.innerHTML = list.sort((a, b) => new Date(b.cr) - new Date(a.cr)).map(t => ticketRow(t, d)).join('');
+        }
+
+        // ─── CREATE TICKET ────────────────────────────────────────────
+        function createTicket() {
+            const titulo = document.getElementById('c_tit').value.trim();
+            const desc = document.getElementById('c_desc').value.trim();
+            const cat = document.getElementById('c_cat').value;
+            const prio = document.getElementById('c_prio').value;
+            const sol = document.getElementById('c_sol').value.trim();
+            const techId = document.getElementById('c_tech').value;
+
+            if (!titulo || !cat || !prio || !sol) { toast('Preencha todos os campos obrigatórios.', 'error'); return; }
+
+            const d = load();
+            const now = new Date().toISOString();
+            const id = uid();
+            const hist = [{ a: 'Chamado aberto por ' + sol, d: now }];
+            if (techId) { const t = d.techs.find(x => x.id === techId); if (t) hist.push({ a: 'Atribuído a ' + t.nome, d: now }); }
+
+            d.tickets.push({ id, titulo, desc, cat, prio, status: 'ABERTO', sol, techId, solucao: '', cr: now, up: now, hist });
+            save(d);
+
+            ['c_tit', 'c_desc', 'c_sol'].forEach(i => document.getElementById(i).value = '');
+            document.getElementById('c_cat').value = '';
+            document.getElementById('c_prio').value = '';
+            document.getElementById('c_tech').value = '';
+
+            closeM('mCreate');
+            toast('Chamado aberto com sucesso!', 'success');
+            refresh();
+        }
+
+        // ─── DETAIL / EDIT ────────────────────────────────────────────
+        function openDetail(id) {
+            const d = load();
+            const t = d.tickets.find(x => x.id === id);
+            if (!t) return;
+            curId = id;
+            fillTechSelects();
+
+            document.getElementById('d-title').textContent = `#${id.slice(-5)} — ${t.titulo}`;
+            document.getElementById('d-sub').textContent = `${t.cat} · Solicitado por ${t.sol}`;
+            document.getElementById('d-desc').textContent = t.desc || 'Nenhuma descrição fornecida.';
+            document.getElementById('d-cat').textContent = t.cat || '—';
+            document.getElementById('d-solx').textContent = t.sol || '—';
+            document.getElementById('d-data').textContent = fmt(t.cr);
+            document.getElementById('d-upd').textContent = fmt(t.up);
+            document.getElementById('d-solucao').value = t.solucao || '';
+            document.getElementById('d-status').value = t.status;
+            document.getElementById('d-prio').value = t.prio;
+            document.getElementById('d-tech').value = t.techId || '';
+            document.getElementById('d-prio-badge').innerHTML = `<span class="badge ${PR_CLS[t.prio]}">${PR_LBL[t.prio]}</span>`;
+
+            const tl = document.getElementById('d-timeline');
+            tl.innerHTML = (t.hist || []).reverse().map(h => `
+    <li class="tl-item">
+      <div class="tl-dot" style="background:${ST_DOT[t.status]}"></div>
+      <div class="tl-txt">${esc(h.a)}</div>
+      <div class="tl-dt">${fmt(h.d)}</div>
+    </li>`).join('');
+            (t.hist || []).reverse(); // restore order
+
+            openM('mDetail');
+        }
+
+        function saveDetail() {
+            const d = load();
+            const idx = d.tickets.findIndex(t => t.id === curId);
+            if (idx === -1) return;
+            const t = d.tickets[idx];
+            const now = new Date().toISOString();
+
+            const ns = document.getElementById('d-status').value;
+            const np = document.getElementById('d-prio').value;
+            const nt = document.getElementById('d-tech').value;
+            const nl = document.getElementById('d-solucao').value.trim();
+
+            if (ns !== t.status) t.hist.push({ a: 'Status alterado para ' + ST_LBL[ns], d: now });
+            if (np !== t.prio) t.hist.push({ a: 'Prioridade alterada para ' + PR_LBL[np], d: now });
+            if (nt !== t.techId) {
+                const tc = d.techs.find(x => x.id === nt);
+                t.hist.push({ a: tc ? 'Atribuído a ' + tc.nome : 'Técnico removido', d: now });
+            }
+            if (nl && nl !== t.solucao) t.hist.push({ a: 'Solução registrada', d: now });
+
+            t.status = ns; t.prio = np; t.techId = nt; t.solucao = nl; t.up = now;
+            d.tickets[idx] = t;
+            save(d);
+            closeM('mDetail');
+            toast('Chamado atualizado!', 'success');
+            refresh();
+        }
+
+        function deleteTicket() {
+            if (!confirm('Excluir este chamado? Esta ação não pode ser desfeita.')) return;
+            const d = load();
+            d.tickets = d.tickets.filter(t => t.id !== curId);
+            save(d);
+            closeM('mDetail');
+            toast('Chamado excluído.', 'info');
+            refresh();
+        }
+
+        // ─── TECHNICIANS ──────────────────────────────────────────────
+        function createTech() {
+            const nome = document.getElementById('t_nome').value.trim();
+            const email = document.getElementById('t_email').value.trim();
+            const esp = document.getElementById('t_esp').value;
+            if (!nome) { toast('Informe o nome do técnico.', 'error'); return; }
+            const d = load();
+            const cor = TC_COLS[d.techs.length % TC_COLS.length];
+            d.techs.push({ id: uid(), nome, email, esp, cor, at: new Date().toISOString() });
+            save(d);
+            document.getElementById('t_nome').value = '';
+            document.getElementById('t_email').value = '';
+            closeM('mTech');
+            toast(`Técnico ${nome} cadastrado!`, 'success');
+            renderTechs();
+            fillTechSelects();
+        }
+
+        function renderTechs() {
+            const d = load();
+            const grid = document.getElementById('techs-grid');
+            const empt = document.getElementById('tech-empty');
+            document.getElementById('tech-info').textContent = `${d.techs.length} técnico${d.techs.length !== 1 ? 's' : ''} cadastrado${d.techs.length !== 1 ? 's' : ''}`;
+            if (!d.techs.length) { grid.innerHTML = ''; empt.style.display = 'block'; return; }
+            empt.style.display = 'none';
+            grid.innerHTML = d.techs.map(tc => {
+                const ini = tc.nome.split(' ').map(w => w[0]).join('').substr(0, 2).toUpperCase();
+                const tot = d.tickets.filter(t => t.techId === tc.id).length;
+                const open = d.tickets.filter(t => t.techId === tc.id && (t.status === 'ABERTO' || t.status === 'EM_ATENDIMENTO')).length;
+                const res = d.tickets.filter(t => t.techId === tc.id && t.status === 'RESOLVIDO').length;
+                return `
+      <div class="tech-card">
+        <div class="tc-head">
+          <div class="tc-av" style="background:${tc.cor}">${ini}</div>
+          <div style="flex:1;min-width:0">
+            <div class="tc-name">${esc(tc.nome)}</div>
+            <div class="tc-email">${esc(tc.email || 'Sem e-mail')}</div>
+            <div style="margin-top:5px"><span class="badge b-em" style="font-size:10px">${esc(tc.esp)}</span></div>
+          </div>
+        </div>
+        <div class="tc-stats">
+          <div class="tc-stat"><div class="tc-dot" style="background:#f59e0b"></div><span class="tc-val">${open}</span><span class="tc-lbl">em aberto</span></div>
+          <div class="tc-stat"><div class="tc-dot" style="background:#10b981"></div><span class="tc-val">${res}</span><span class="tc-lbl">resolvidos</span></div>
+          <div class="tc-stat"><div class="tc-dot" style="background:#6b7280"></div><span class="tc-val">${tot}</span><span class="tc-lbl">total</span></div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:flex-end">
+          <button class="btn btn-danger btn-sm" onclick="deleteTech('${tc.id}')"><i class="fa-solid fa-trash"></i> Remover</button>
+        </div>
+      </div>`;
+            }).join('');
+        }
+
+        function deleteTech(id) {
+            if (!confirm('Remover este técnico? Chamados atribuídos ficarão sem responsável.')) return;
+            const d = load();
+            d.techs = d.techs.filter(t => t.id !== id);
+            d.tickets.forEach(t => { if (t.techId === id) t.techId = ''; });
+            save(d);
+            toast('Técnico removido.', 'info');
+            renderTechs();
+            fillTechSelects();
+        }
+
+        // ─── KNOWLEDGE BASE ───────────────────────────────────────────
+        function renderKB() {
+            const d = load();
+            const arts = d.tickets.filter(t => t.status === 'RESOLVIDO' && t.solucao);
+            const grid = document.getElementById('kb-grid');
+            const empt = document.getElementById('kb-empty');
+            document.getElementById('kb-info').textContent = `${arts.length} artigo${arts.length !== 1 ? 's' : ''} disponível${arts.length !== 1 ? 'is' : ''}`;
+            if (!arts.length) { grid.innerHTML = ''; empt.style.display = 'block'; return; }
+            empt.style.display = 'none';
+            grid.innerHTML = arts.map(t => `
+    <div class="kb-art" onclick="openDetail('${t.id}')">
+      <div class="kb-art-title">${esc(t.titulo)}</div>
+      <div class="kb-art-meta"><i class="fa-solid fa-tag" style="margin-right:4px"></i>${esc(t.cat)} &nbsp;·&nbsp; <i class="fa-regular fa-clock" style="margin-right:4px"></i>${fmt(t.up)}</div>
+      <div class="kb-art-body">${esc(t.solucao)}</div>
+    </div>`).join('');
+        }
+
+        // ─── TOAST ────────────────────────────────────────────────────
+        function toast(msg, type = 'info') {
+            const c = document.getElementById('toasts');
+            const el = document.createElement('div');
+            const ico = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+            el.className = `toast ${type}`;
+            el.innerHTML = `<i class="fa-solid ${ico[type]}"></i>${msg}`;
+            c.appendChild(el);
+            requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
+            setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 400); }, 3500);
+        }
+
+        // ─── REFRESH ALL ──────────────────────────────────────────────
+        function refresh() {
+            renderDash();
+            if (curSection === 'chamados') renderTickets();
+            if (curSection === 'tecnicos') renderTechs();
+            if (curSection === 'conhecimento') renderKB();
+        }
+
+        // ─── INIT ─────────────────────────────────────────────────────
+        seedData();
+        renderDash();
+        fillTechSelects();
+    </script>
+</body>
+
+</html>
